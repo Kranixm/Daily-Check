@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Check</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Check">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#111316);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#16181c,#f1efe9);--mute:light-dark(#6b6f76,#9aa0a8);--line:light-dark(#e4e1da,#2a2e35);--win:#17a58b;--miss:#ec5a3a}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 32px);display:grid;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:28px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{margin:2px 0 0;color:var(--mute);font-size:14px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--win);outline-offset:2px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:600;min-height:44px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.hero{display:flex;align-items:center;gap:20px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:44px;line-height:1;font-weight:800}
+.ring small{font-size:13px;color:var(--mute)}
+.arc{transition:stroke-dashoffset .6s ease}
+.hero h2{margin:0 0 4px;font-size:20px;line-height:1.2}
+.hero p{margin:0;color:var(--mute);font-size:15px}
+.log h2{margin:0 0 14px;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nums button{height:64px;border-radius:16px;border:2px solid var(--line);font-size:24px;font-weight:800;transition:transform .12s}
+.nums button:active{transform:scale(.95)}
+.nums .on.good{background:var(--win);border-color:var(--win);color:#fff}
+.nums .on.bad{background:var(--miss);border-color:var(--miss);color:#fff}
+.hint{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px}
+.stats b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.stats span{font-size:13px;color:var(--mute)}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calh h3{margin:0;font-size:17px}
+.calh button{width:44px;height:44px;border-radius:12px;font-size:22px}
+.calh button:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.wd{font-size:13px;color:var(--mute);padding-bottom:2px}
+.day{aspect-ratio:1;border-radius:50%;font-size:14px;font-weight:600;display:grid;place-items:center;border:2px solid transparent;background:var(--bg)}
+.day.w{background:var(--win);color:#fff}
+.day.m{background:var(--miss);color:#fff}
+.day.t{border-color:var(--ink)}
+.day.s{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--win)}
+.day:disabled{opacity:.35;cursor:default}
+.key{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:13px;flex-wrap:wrap}
+.foot button{color:var(--mute);text-decoration:underline;min-height:44px;padding:0 4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mute)}
+.dot.ok{background:var(--win)}.dot.busy{background:#e0a526}.dot.off{background:var(--miss)}
+.note{text-align:center;color:var(--mute);font-size:14px;margin:0}
+.tip{display:flex;gap:10px;align-items:center;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
+.tip p{margin:0;flex:1}
+.tip button{font-size:20px;width:36px;height:36px}
+.auth{min-height:80vh;display:grid;align-content:center;gap:16px}
+.logo{width:72px;height:72px;border-radius:18px;display:block}
+.auth h1{font-size:32px}
+.auth p{margin:0;color:var(--mute)}
+.auth form{display:grid;gap:10px}
+.auth label{font-size:14px;font-weight:600}
+.auth input{width:100%;font-size:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.big{min-height:52px;border-radius:14px;background:var(--win);color:#fff;font-weight:800;font-size:16px;margin-top:6px}
+.big:disabled{opacity:.6}
+.link{color:var(--win);font-weight:700;min-height:44px}
+.msg{font-size:14px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.msg.err{border-color:var(--miss)}
+@media(prefers-reduced-motion:reduce){.arc,.nums button{transition:none}}
+@media(max-width:360px){.ring{width:112px;height:112px}.ring b{font-size:36px}.hero{gap:14px}}
+</style>
+<script src="supabase.js"></script>
+</head><body><div id="app"></div><script>
+{
+const SB_URL='https://mjwijeksmizufplqunjk.supabase.co';
+const SB_KEY='sb_publishable_ZnmCOH40d6Fxka0hmfuzmA_EiX5Vov8';
+let sb=null;
+try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'dc-auth'}})}catch(e){sb=null}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=[3,7,14,21,30,45,60,90,100,150,200,365];
+const fmt=d=>d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});
+const goalTxt=g=>g===0?'Goal: 0':'Goal: '+g+' or less';
+
+let user=null,S={goal:2,log:{},pend:{}},sync='off',sel=null,vy,vm,outArm=false;
+const auth={mode:'in',email:'',msg:'',err:false,busy:false};
+
+/* ---------- local copy (works offline) ---------- */
+const CK=()=>'dc-cache-'+(user?user.id:'none');
+function loadCache(){S={goal:2,log:{},pend:{}};try{const c=JSON.parse(localStorage.getItem(CK())||'null');if(c)S={goal:c.goal??2,log:c.log||{},pend:c.pend||{}}}catch(e){}}
+function saveCache(){try{localStorage.setItem(CK(),JSON.stringify(S))}catch(e){}}
+
+/* ---------- maths ---------- */
+const win=k=>{const e=S.log[k];return e?e.n<=e.g:null};
+function streak(){const t=today();let d=t;if(win(key(t))===null)d=addDays(t,-1);let c=0;while(win(key(d))===true){c++;d=addDays(d,-1)}return c}
+function best(){let b=0,c=0,prev=null;for(const k of Object.keys(S.log).sort()){if(win(k)){c=(prev&&win(prev)&&key(addDays(fromKey(prev),1))===k)?c+1:1;b=Math.max(b,c)}else c=0;prev=k}return b}
+function avg7(){let t=0,n=0;const d0=today();for(let i=0;i<7;i++){const e=S.log[key(addDays(d0,-i))];if(e){t+=e.n;n++}}return n?(t/n).toFixed(1):'–'}
+function monthWins(){let w=0;const p=vy+'-'+pad(vm+1)+'-';for(const k in S.log)if(k.startsWith(p)&&win(k))w++;return w}
+
+/* ---------- online sync ---------- */
+function setSync(s){sync=s;const el=$('#sync');if(el)el.innerHTML=syncHTML()}
+function syncHTML(){return '<span class="dot '+sync+'"></span>'+(sync==='ok'?'Saved online':sync==='busy'?'Saving…':'Offline, will save later')}
+async function pull(){
+  if(!user||!sb)return;setSync('busy');
+  try{
+    const [d,s]=await Promise.all([sb.from('days').select('day,n,goal'),sb.from('settings').select('goal').maybeSingle()]);
+    if(d.error)throw d.error;if(s.error)throw s.error;
+    const log={};for(const r of d.data||[])log[r.day]={n:r.n,g:r.goal};
+    for(const k in S.pend){if(k==='__goal')continue;if(S.pend[k]===null)delete log[k];else log[k]=S.pend[k]}
+    S.log=log;if(s.data&&!('__goal' in S.pend))S.goal=s.data.goal;
+    saveCache();render();await flush();
+  }catch(e){setSync('off')}
+}
+let flushing=false;
+async function flush(){
+  if(!user||!sb||flushing)return;
+  if(!Object.keys(S.pend).length){setSync('ok');return}
+  flushing=true;setSync('busy');let failed=false;
+  try{
+    for(const k of Object.keys(S.pend)){
+      const v=S.pend[k],at=new Date().toISOString();let r;
+      if(k==='__goal')r=await sb.from('settings').upsert({user_id:user.id,goal:v,updated_at:at});
+      else if(v===null)r=await sb.from('days').delete().eq('user_id',user.id).eq('day',k);
+      else r=await sb.from('days').upsert({user_id:user.id,day:k,n:v.n,goal:v.g,updated_at:at});
+      if(r.error)throw r.error;
+      if(S.pend[k]===v)delete S.pend[k];
+    }
+    saveCache();
+  }catch(e){failed=true;setSync('off')}
+  finally{flushing=false}
+  if(!failed){if(Object.keys(S.pend).length)flush();else setSync('ok')}
+}
+function change(k,v){if(v===null)delete S.log[k];else S.log[k]=v;S.pend[k]=v;saveCache();render();flush()}
+
+/* ---------- main screen ---------- */
+function render(){
+  const t=today(),TK=key(t);if(!sel||sel>TK)sel=TK;
+  const st=streak(),nx=MS.find(m=>m>st)||st+100,C=2*Math.PI*54,pct=Math.min(1,st/nx);
+  const e=S.log[sel],g=e?e.g:S.goal,isT=sel===TK;
+  let hint;
+  if(e)hint=e.n<=e.g?'Under goal. Nice work. Tap again to clear.':'Over goal. That’s okay, go again tomorrow. Tap again to clear.';
+  else hint=isT?'Tap today’s number when your reminder goes off.':'Nothing logged for this day yet.';
+  const nums=[0,1,2,3].map(n=>{const on=e&&e.n===n;return '<button data-n="'+n+'" class="'+(on?'on '+(n<=g?'good':'bad'):'')+'" aria-pressed="'+!!on+'">'+(n===3?'3+':n)+'</button>'}).join('');
+  const first=new Date(vy,vm,1),off=(first.getDay()+6)%7,dim=new Date(vy,vm+1,0).getDate();
+  let cells=['M','T','W','T','F','S','S'].map(w=>'<div class="wd">'+w+'</div>').join('')+'<div></div>'.repeat(off);
+  for(let d=1;d<=dim;d++){const dt=new Date(vy,vm,d),k=key(dt),w=win(k);
+    const c='day'+(w===true?' w':w===false?' m':'')+(k===TK?' t':'')+(k===sel?' s':'');
+    cells+='<button class="'+c+'" data-d="'+k+'"'+(dt>t?' disabled':'')+' aria-label="'+fmt(dt)+'">'+d+'</button>'}
+  const atNow=vy===t.getFullYear()&&vm===t.getMonth();
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  let tipOff=false;try{tipOff=localStorage.getItem('dc-tip')==='1'}catch(_){}
+  const tip=(ios&&!standalone&&!tipOff)?'<div class="tip"><p>Install it: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p><button data-tip aria-label="Hide">×</button></div>':'';
+  $('#app').innerHTML=tip+
+  '<header class="top"><div><h1>Daily Check</h1><p class="sub">'+fmt(t)+'</p></div><button class="goal" data-goal>'+goalTxt(S.goal)+'</button></header>'+
+  '<section class="card hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="10"/><circle class="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--win)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'"/></svg><div class="v"><b>'+st+'</b><small>day streak</small></div></div>'+
+  '<div><h2>'+(st?'Keep it going':'Start your streak')+'</h2><p>'+(nx-st)+' more '+(nx-st===1?'day':'days')+' to hit '+nx+'.</p></div></section>'+
+  '<section class="card log"><h2>'+(isT?'Today’s number':fmt(fromKey(sel)))+'</h2><div class="nums">'+nums+'</div><p class="hint">'+hint+'</p></section>'+
+  '<section class="stats"><div><b>'+best()+'</b><span>Best streak</span></div><div><b>'+monthWins()+'</b><span>Wins in '+MON[vm].slice(0,3)+'</span></div><div><b>'+avg7()+'</b><span>7-day average</span></div></section>'+
+  '<section class="card"><div class="calh"><button data-mo="-1" aria-label="Previous month">‹</button><h3>'+MON[vm]+' '+vy+'</h3><button data-mo="1" aria-label="Next month"'+(atNow?' disabled':'')+'>›</button></div><div class="grid">'+cells+'</div>'+
+  '<div class="key"><span><i style="background:var(--win)"></i>On goal</span><span><i style="background:var(--miss)"></i>Over</span><span><i style="background:var(--bg);border:1px solid var(--line)"></i>Not logged</span></div></section>'+
+  '<p class="note">Slip-ups happen. Log it honestly and go again tomorrow.</p>'+
+  '<footer class="foot"><span id="sync">'+syncHTML()+'</span><button data-out>'+(outArm?'Tap again to sign out':'Sign out')+'</button></footer>';
+}
+
+/* ---------- sign in ---------- */
+function renderAuth(){
+  const up=auth.mode==='up';
+  $('#app').innerHTML='<section class="auth"><img class="logo" src="icon-192.png" alt=""><div><h1>Daily Check</h1><p>'+(up?'Make your account so your days are saved online.':'Sign in to see your days.')+'</p></div>'+
+  (auth.msg?'<div class="msg'+(auth.err?' err':'')+'">'+esc(auth.msg)+'</div>':'')+
+  '<form id="af" novalidate><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" value="'+esc(auth.email)+'" required>'+
+  '<label for="pw">Password</label><input id="pw" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" required>'+
+  '<button class="big" type="submit"'+(auth.busy?' disabled':'')+'>'+(auth.busy?'One sec…':up?'Create account':'Sign in')+'</button></form>'+
+  '<button class="link" data-mode>'+(up?'Already have an account? Sign in':'New here? Create an account')+'</button>'+
+  (up?'':'<button class="link" data-reset>Forgot password?</button>')+'</section>';
+}
+async function submitAuth(){
+  const email=$('#em').value.trim(),pass=$('#pw').value;auth.email=email;
+  if(!/^\S+@\S+\.\S+$/.test(email)){auth.msg='Type a valid email.';auth.err=true;return renderAuth()}
+  if(pass.length<6){auth.msg='Password needs at least 6 characters.';auth.err=true;return renderAuth()}
+  if(!sb){auth.msg='Couldn’t connect. Check your internet and try again.';auth.err=true;return renderAuth()}
+  auth.busy=true;auth.msg='';renderAuth();
+  try{
+    if(auth.mode==='up'){
+      const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:location.origin+location.pathname}});
+      if(error)throw error;
+      if(!data.session){auth.mode='in';auth.msg='Account made. Check your email and tap the confirmation link. If it opens a page that doesn’t load, that’s fine. Then come back here and sign in.';auth.err=false;auth.busy=false;return renderAuth()}
+    }else{
+      const {error}=await sb.auth.signInWithPassword({email,password:pass});
+      if(error)throw error;
+    }
+  }catch(e){
+    const m=String(e&&e.message||e);
+    auth.msg=/confirm/i.test(m)?'Confirm your email first. Check your inbox (and junk) for the link.':/invalid/i.test(m)?'Wrong email or password.':/already/i.test(m)?'That email already has an account. Sign in instead.':'Something went wrong: '+m;
+    auth.err=true;
+  }
+  auth.busy=false;if(!user)renderAuth();
+}
+async function resetPw(){
+  const email=($('#em')&&$('#em').value.trim())||auth.email;auth.email=email;
+  if(!email){auth.msg='Type your email first, then tap Forgot password.';auth.err=true;return renderAuth()}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  auth.msg=error?'Couldn’t send it: '+error.message:'If that email has an account, a reset link is on its way.';auth.err=!!error;renderAuth();
+}
+
+function renderNewPw(){
+  $('#app').innerHTML='<section class="auth"><img class="logo" src="icon-192.png" alt=""><div><h1>New password</h1><p>Pick a new password for Daily Check.</p></div><form id="np" novalidate><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password" minlength="6"><button class="big" type="submit">Save password</button></form><div id="npm"></div></section>';
+}
+document.addEventListener('submit',async ev=>{if(ev.target.id!=='np')return;ev.preventDefault();
+  const pw=$('#np1').value;if(pw.length<6){$('#npm').innerHTML='<div class="msg err">At least 6 characters.</div>';return}
+  const {error}=await sb.auth.updateUser({password:pw});
+  if(error){$('#npm').innerHTML='<div class="msg err">'+esc(error.message)+'</div>';return}
+  if(user)render();else renderAuth();
+});
+
+/* ---------- taps ---------- */
+document.addEventListener('submit',ev=>{if(ev.target.id==='af'){ev.preventDefault();submitAuth()}});
+$('#app').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||b.disabled)return;
+  if(b.hasAttribute('data-mode')){auth.mode=auth.mode==='up'?'in':'up';auth.msg='';auth.email=($('#em')||{}).value||auth.email;return renderAuth()}
+  if(b.hasAttribute('data-reset'))return resetPw();
+  if(!user)return;
+  if(b.dataset.n!==undefined){const n=+b.dataset.n,e=S.log[sel];change(sel,(e&&e.n===n)?null:{n,g:e?e.g:S.goal})}
+  else if(b.dataset.d){sel=b.dataset.d;render()}
+  else if(b.dataset.mo){vm+=+b.dataset.mo;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}render()}
+  else if(b.hasAttribute('data-goal')){S.goal=S.goal===2?1:S.goal===1?0:2;S.pend.__goal=S.goal;const TK=key(today());if(S.log[TK])change(TK,{n:S.log[TK].n,g:S.goal});else{saveCache();render();flush()}}
+  else if(b.hasAttribute('data-tip')){try{localStorage.setItem('dc-tip','1')}catch(_){}render()}
+  else if(b.hasAttribute('data-out')){if(!outArm){outArm=true;render();setTimeout(()=>{if(outArm){outArm=false;if(user)render()}},4000)}else{outArm=false;sb.auth.signOut()}}
+});
+window.addEventListener('online',()=>{if(user)flush()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user){render();pull()}});
+
+/* ---------- start ---------- */
+function showMain(u){user=u;loadCache();const t=today();vy=t.getFullYear();vm=t.getMonth();sel=key(t);render();pull()}
+async function boot(){
+  if(!sb){renderAuth();return}
+  let s=null;try{s=(await sb.auth.getSession()).data.session}catch(e){}
+  if(s&&s.user)showMain(s.user);else renderAuth();
+  sb.auth.onAuthStateChange((ev,session)=>{
+    const u=session&&session.user;
+    if(ev!=='PASSWORD_RECOVERY'&&u&&(!user||user.id!==u.id))setTimeout(()=>showMain(u),0);
+    if(ev==='PASSWORD_RECOVERY'){setTimeout(renderNewPw,50);return}
+    if(ev==='SIGNED_OUT'){user=null;S={goal:2,log:{},pend:{}};auth.msg='';renderAuth()}
+  });
+}
+boot();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
