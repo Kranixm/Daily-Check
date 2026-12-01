@@ -1,5 +1,5 @@
 // Keeps the app opening when there's no internet. Bump VERSION when files change.
-const VERSION = '2026.12.01-2';
+const VERSION = '2026.12.01-3';
 const CACHE = 'dc-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './supabase.js', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); self.skipWaiting(); });

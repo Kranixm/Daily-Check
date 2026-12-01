@@ -6,15 +6,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Daily Check">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111316">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#111316);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#16181c,#f1efe9);--mute:light-dark(#6b6f76,#9aa0a8);--line:light-dark(#e4e1da,#2a2e35);--win:#17a58b;--miss:#ec5a3a;--warm:#e0a526}
+:root{color-scheme:dark;--bg:#111316;--card:#1b1e23;--ink:#f1efe9;--mute:#9aa0a8;--line:#2a2e35;--win:#17a58b;--miss:#ec5a3a;--warm:#e0a526}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -36,8 +35,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--win);outline-of
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:18px 0 8px}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--win);transition:width .6s ease}
 .streak .next{font-size:14px;color:var(--mute)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.nums button{height:72px;border-radius:18px;border:2px solid var(--line);font-size:26px;font-weight:800;transition:transform .12s}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nums button{height:64px;border-radius:18px;border:2px solid var(--line);font-size:26px;font-weight:800;transition:transform .12s}
 .nums button:active{transform:scale(.95)}
 .nums .on.good{background:var(--win);border-color:var(--win);color:#fff}
 .nums .on.bad{background:var(--miss);border-color:var(--miss);color:#fff}
@@ -45,12 +44,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--win);outline-of
 .edhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .edhead h2{margin:0}
 .link{color:var(--win);font-weight:700;min-height:44px;padding:0 4px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
-.week button{display:grid;gap:6px;justify-items:center;padding:4px 0;border-radius:12px;min-height:44px}
-.week span{font-size:12px;color:var(--mute);font-weight:600}
-.week i{width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid transparent;display:block}
-.week .w i{background:var(--win)}.week .m i{background:var(--miss)}
-.week .t i{border-color:var(--ink)}.week .s span{color:var(--ink)}
 .rec{border-color:var(--warm);display:grid;gap:10px}
 .rec h3{margin:0;font-size:17px}
 .rec p{margin:0;color:var(--mute);font-size:15px}
@@ -85,8 +78,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--win);outline-of
 .calh button:disabled{opacity:.3}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
 .wd{font-size:13px;color:var(--mute);padding-bottom:2px}
-.day{aspect-ratio:1;border-radius:50%;font-size:14px;font-weight:600;display:grid;place-items:center;border:2px solid transparent;background:var(--bg)}
-.day.w{background:var(--win);color:#fff}.day.m{background:var(--miss);color:#fff}
+.day{aspect-ratio:1;border-radius:14px;font-size:13px;font-weight:600;display:grid;place-content:center;gap:0;line-height:1.1;border:2px solid transparent;background:var(--bg);color:var(--mute)}.day b{font-size:16px;font-weight:800;color:#fff}.day.s{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.day.w{background:var(--win);color:rgba(255,255,255,.8)}.day.m{background:var(--miss);color:rgba(255,255,255,.8)}
 .day.t{border-color:var(--ink)}
 .day:disabled{opacity:.35;cursor:default}
 .key{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
@@ -120,7 +113,7 @@ nav button.on{color:var(--win)}
 .msg{font-size:14px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .msg.err{border-color:var(--miss)}
 @media(prefers-reduced-motion:reduce){.bar i,.nums button,.toast{transition:none}.conf{display:none}}
-@media(max-width:360px){.streak .num{font-size:68px}.nums button{height:62px}}
+@media(max-width:360px){.streak .num{font-size:68px}.nums button{height:56px}}
 </style>
 <script src="supabase.js"></script>
 </head><body><div id="app"></div><nav id="nav" hidden><div class="in">
@@ -247,35 +240,36 @@ function todayHTML(){
   let hint;
   if(e)hint=e.n<=e.g?'On goal. Nice work. Tap again to clear.':'Over goal. That’s okay, go again tomorrow. Tap again to clear.';
   else hint=isT?'Tap your number when the reminder goes off.':'Nothing logged for this day yet.';
-  const nums=[0,1,2,3].map(n=>{const on=e&&e.n===n;return '<button data-n="'+n+'" class="'+(on?'on '+(n<=g?'good':'bad'):'')+'" aria-pressed="'+!!on+'">'+(n===3?'3+':n)+'</button>'}).join('');
-  let week='';for(let i=6;i>=0;i--){const d=addDays(t,-i),k=key(d),w=win(k);week+='<button class="'+(w===true?'w':w===false?'m':'')+(k===TK?' t':'')+(k===sel?' s':'')+'" data-d="'+k+'" aria-label="'+fmt(d)+'"><span>'+'SMTWTFS'[d.getDay()]+'</span><i></i></button>'}
+  const nums=[0,1,2,3,4,5].map(n=>{const on=e&&e.n===n;return '<button data-n="'+n+'" class="'+(on?'on '+(n<=g?'good':'bad'):'')+'" aria-pressed="'+!!on+'">'+(n===5?'5+':n)+'</button>'}).join('');
   const rec=suggestion();
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   const tip=(ios&&!standalone&&ls.get('dc-tip')!=='1')?'<div class="tip"><p>Install it: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p><button data-tip aria-label="Hide">×</button></div>':'';
   return tip+
   '<header class="top"><div><p class="sub">'+fmt(t)+'</p><h1>Today</h1></div><button class="chip" data-goal>'+goalTxt(S.goal)+'</button></header>'+
   '<section class="card streak"><div class="num">'+st+'</div><div class="lbl">'+(st===1?'day':'days')+' in a row</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="next">'+(nx-st)+' to go until '+nx+'</div></section>'+
-  '<section class="card">'+(isT?'<h2>How many today?</h2>':'<div class="edhead"><h2>'+esc(fmt(fromKey(sel)))+'</h2><button class="link" data-back>Back to today</button></div>')+'<div class="nums">'+nums+'</div><p class="hint">'+hint+'</p></section>'+
+  '<section class="card" id="editor">'+(isT?'<h2>How many today?</h2>':'<div class="edhead"><h2>'+esc(fmt(fromKey(sel)))+'</h2><button class="link" data-back>Back to today</button></div>')+'<div class="nums">'+nums+'</div><p class="hint">'+hint+'</p></section>'+
   (rec?'<section class="card rec"><h3>'+rec.title+'</h3><p>'+rec.body+'</p><div class="row"><button class="btn main" data-rec="'+rec.to+'">'+rec.yes+'</button><button class="btn" data-rechide>Not yet</button></div></section>':'')+
-  '<section class="card"><h2>Last 7 days</h2><div class="week">'+week+'</div></section>'+
+  calHTML()+
   '<p class="note">Slip-ups happen. Log it honestly and go again tomorrow.</p>';
+}
+function calHTML(){
+  const t=today(),TK=key(t),first=new Date(vy,vm,1),off=(first.getDay()+6)%7,dim=new Date(vy,vm+1,0).getDate();
+  let cells=['M','T','W','T','F','S','S'].map(w=>'<div class="wd">'+w+'</div>').join('')+'<div></div>'.repeat(off);
+  for(let d=1;d<=dim;d++){const dt=new Date(vy,vm,d),k=key(dt),w=win(k),e=S.log[k];
+    cells+='<button class="day'+(w===true?' w':w===false?' m':'')+(k===TK?' t':'')+(k===sel?' s':'')+'" data-d="'+k+'"'+(dt>t?' disabled':'')+' aria-label="'+fmt(dt)+(e?', '+e.n:'')+'">'+d+(e?'<b>'+(e.n===5?'5+':e.n)+'</b>':'')+'</button>'}
+  const atNow=vy===t.getFullYear()&&vm===t.getMonth();
+  return '<section class="card"><div class="calh"><button data-mo="-1" aria-label="Previous month">\u2039</button><h3>'+MON[vm]+' '+vy+'</h3><button data-mo="1" aria-label="Next month"'+(atNow?' disabled':'')+'>\u203a</button></div><div class="grid">'+cells+'</div>'+
+  '<div class="key"><span><i style="background:var(--win)"></i>On goal</span><span><i style="background:var(--miss)"></i>Over</span><span><i style="background:var(--bg);border:1px solid var(--line)"></i>Not logged</span></div><p class="small" style="text-align:center">Tap a day to change it.</p></section>';
 }
 function historyHTML(){
   const t=today(),TK=key(t),R=runs(),M=months();
   const top=R.slice(0,3).map((r,i)=>'<div><b>'+r.len+' '+(r.len===1?'day':'days')+'</b><span>'+(r.start===r.end?short(fromKey(r.start)):short(fromKey(r.start))+' – '+short(fromKey(r.end)))+'</span></div>').join('');
-  const mons=M.map(m=>{const[y,mo]=m.id.split('-').map(Number),pc=Math.round(m.avg/3*100),col=m.avg<=m.gavg?'var(--win)':'var(--miss)';
+  const mons=M.map(m=>{const[y,mo]=m.id.split('-').map(Number),pc=Math.round(m.avg/5*100),col=m.avg<=m.gavg?'var(--win)':'var(--miss)';
     return '<div class="mon"><div class="h"><b>'+MON[mo-1]+' '+y+'</b><span class="avg">'+m.avg.toFixed(1)+'</span></div><div class="mbar"><i style="width:'+pc+'%;background:'+col+'"></i></div><div class="meta">'+m.w+' of '+m.n+' days on goal</div></div>'}).join('');
-  const first=new Date(vy,vm,1),off=(first.getDay()+6)%7,dim=new Date(vy,vm+1,0).getDate();
-  let cells=['M','T','W','T','F','S','S'].map(w=>'<div class="wd">'+w+'</div>').join('')+'<div></div>'.repeat(off);
-  for(let d=1;d<=dim;d++){const dt=new Date(vy,vm,d),k=key(dt),w=win(k);
-    cells+='<button class="day'+(w===true?' w':w===false?' m':'')+(k===TK?' t':'')+'" data-d="'+k+'"'+(dt>t?' disabled':'')+' aria-label="'+fmt(dt)+'">'+d+'</button>'}
-  const atNow=vy===t.getFullYear()&&vm===t.getMonth();
   return '<header class="top"><div><h1>History</h1></div></header>'+
   '<section class="pair"><div><b>'+streak()+'</b><span>Current streak</span></div><div><b>'+(R[0]?R[0].len:0)+'</b><span>Best streak</span></div></section>'+
   '<section class="card"><h2>Best streaks</h2>'+(top?'<div class="runs">'+top+'</div>':'<p class="empty">Your streaks will show here.</p>')+'</section>'+
-  '<section class="card"><h2>Monthly average</h2>'+(mons?'<div>'+mons+'</div><p class="small">Average number per logged day. 3+ counts as 3.</p>':'<p class="empty">Log a few days and your averages will show here.</p>')+'</section>'+
-  '<section class="card"><div class="calh"><button data-mo="-1" aria-label="Previous month">‹</button><h3>'+MON[vm]+' '+vy+'</h3><button data-mo="1" aria-label="Next month"'+(atNow?' disabled':'')+'>›</button></div><div class="grid">'+cells+'</div>'+
-  '<div class="key"><span><i style="background:var(--win)"></i>On goal</span><span><i style="background:var(--miss)"></i>Over</span><span><i style="background:var(--bg);border:1px solid var(--line)"></i>Not logged</span></div><p class="small" style="text-align:center">Tap a day to change it.</p></section>'+
+  '<section class="card"><h2>Monthly average</h2>'+(mons?'<div>'+mons+'</div><p class="small">Average number per logged day. 5+ counts as 5.</p>':'<p class="empty">Log a few days and your averages will show here.</p>')+'</section>'+
   '<footer class="foot"><span id="sync">'+syncHTML()+'</span><button data-out>'+(outArm?'Tap again to sign out':'Sign out')+'</button></footer>';
 }
 
@@ -341,7 +335,7 @@ $('#app').addEventListener('click',ev=>{
   if(b.hasAttribute('data-reset'))return resetPw();
   if(!user)return;
   if(b.dataset.n!==undefined){const n=+b.dataset.n,e=S.log[sel];change(sel,(e&&e.n===n)?null:{n,g:e?e.g:S.goal})}
-  else if(b.dataset.d){sel=b.dataset.d;if(tab!=='today'){tab='today';render();scrollTo(0,0)}else render()}
+  else if(b.dataset.d){sel=b.dataset.d;render();const ed=$('#editor');if(ed&&sel!==key(today()))ed.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(b.hasAttribute('data-back')){sel=key(today());render()}
   else if(b.dataset.mo){vm+=+b.dataset.mo;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}render()}
   else if(b.hasAttribute('data-goal'))setGoal(S.goal===2?1:S.goal===1?0:2);
