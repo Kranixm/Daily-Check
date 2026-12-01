@@ -246,7 +246,7 @@ function todayHTML(){
   const tip=(ios&&!standalone&&ls.get('dc-tip')!=='1')?'<div class="tip"><p>Install it: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p><button data-tip aria-label="Hide">×</button></div>':'';
   return tip+
   '<header class="top"><div><p class="sub">'+fmt(t)+'</p><h1>Today</h1></div><button class="chip" data-goal>'+goalTxt(S.goal)+'</button></header>'+
-  '<section class="card streak"><div class="num">'+st+'</div><div class="lbl">'+(st===1?'day':'days')+' in a row</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="next">'+(nx-st)+' to go until '+nx+'</div></section>'+
+  '<section class="card streak"><div class="num">'+st+'</div><div class="lbl">'+(st===1?'day':'days')+' in a row</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="next">'+(st===0?'Hit your goal today to start a streak':(nx-st)+' to go until '+nx)+'</div></section>'+
   '<section class="card" id="editor">'+(isT?'<h2>How many today?</h2>':'<div class="edhead"><h2>'+esc(fmt(fromKey(sel)))+'</h2><button class="link" data-back>Back to today</button></div>')+'<div class="nums">'+nums+'</div><p class="hint">'+hint+'</p></section>'+
   (rec?'<section class="card rec"><h3>'+rec.title+'</h3><p>'+rec.body+'</p><div class="row"><button class="btn main" data-rec="'+rec.to+'">'+rec.yes+'</button><button class="btn" data-rechide>Not yet</button></div></section>':'')+
   calHTML()+
